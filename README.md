@@ -13,7 +13,7 @@ Built at Supabase Builder Day, Toronto.
 
 ## Supabase
 - **Database:** `food_catalog` and `fridge_items`. `expires_on` is a generated column, and a trigger fills in the shelf life.
-- **Auth:** anonymous sign-in, optionally upgraded to an email link.
+- **Auth:** anonymous sign-in, optionally saved with a nickname and password (no email).
 - **Row Level Security:** each person can only see and change their own fridge.
 - **Edge Functions:** `estimate-freshness` sends the photo to Claude Haiku 5.5. Limited to 10 a day per person and 200 in total.
 - **Realtime:** changes appear on every device signed into the same fridge.
@@ -21,7 +21,7 @@ Built at Supabase Builder Day, Toronto.
 ## Setup
 1. Create a Supabase project and run `supabase/migrations/20261210000000_fridge.sql` in the SQL editor.
 2. Enable **Authentication → Sign In / Providers → Allow anonymous sign-ins**.
-3. Set your app's address under **Authentication → URL Configuration** (needed for email links).
+3. Turn **Confirm email** off under **Authentication → Sign In / Providers → Email** (nicknames have no inbox).
 4. Copy `.env.example` to `.env.local` and fill it in.
 5. `npm install && npm run dev`
 

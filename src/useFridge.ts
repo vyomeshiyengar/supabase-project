@@ -4,6 +4,10 @@ import { supabase } from './supabase'
 import { sampleItems } from './sample'
 import type { Food, Item, NewItem } from './types'
 
+// Supabase signs people in by email, so a nickname becomes an address on this app's own
+// domain. Nothing is ever sent to it.
+const loginFor = (nickname: string) => `${nickname.trim().toLowerCase()}@virtual-fridge-bice.vercel.app`
+
 const COLUMNS = 'id, food_id, name, emoji, location, purchased_on, shelf_life_days, expires_on'
 
 /** Signed out: an in-memory sample fridge. Signed in: your rows in Supabase, live. */
@@ -66,14 +70,24 @@ export function useFridge() {
       const { error } = await supabase.auth.signInAnonymously()
       setError(error?.message ?? '')
     },
-    async emailLink(email: string): Promise<boolean> {
+    /** Turns the guest into a named account; same user, so the food stays. */
+    async saveAs(nickname: string, password: string): Promise<boolean> {
       if (!supabase) return false
-      const options = { emailRedirectTo: window.location.href.split('#')[0] }
-      // A guest keeps their fridge by attaching an email to the same user.
-      const { error } = session?.user.is_anonymous
-        ? await supabase.auth.updateUser({ email }, options)
-        : await supabase.auth.signInWithOtp({ email, options })
-      setError(error?.message ?? '')
+      const { data, error } = await supabase.auth.updateUser({ email: loginFor(nickname), password, data: { nickname } })
+      if (error || !data.user.email) {
+        setError(error?.code === 'email_exists' ? 'That nickname is taken.' : error?.message ?? 'Saving is not switched on yet.')
+        return false
+      }
+      setError('')
+      await supabase.auth.refreshSession()
+      // Use the same name on the leaderboard; harmless if that is not set up.
+      await supabase.rpc('set_nickname', { p_nickname: nickname })
+      return true
+    },
+    async logIn(nickname: string, password: string): Promise<boolean> {
+      if (!supabase) return false
+      const { error } = await supabase.auth.signInWithPassword({ email: loginFor(nickname), password })
+      setError(error ? 'Wrong nickname or password.' : '')
       return !error
     },
     async signOut() {

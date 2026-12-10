@@ -1,6 +1,7 @@
-import { useEffect, useRef, useState, type FormEvent } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import Fridge from './Fridge'
 import AddFood from './AddFood'
+import Account from './Account'
 import { useFridge } from './useFridge'
 import ItemList from './ItemList'
 import Leaderboard from './Leaderboard'
@@ -112,30 +113,5 @@ export default function App() {
       </div>
     </main>
     </>
-  )
-}
-
-function Account({ fridge }: { fridge: ReturnType<typeof useFridge> }) {
-  const { session } = fridge
-  const [email, setEmail] = useState('')
-  const [sent, setSent] = useState(false)
-  const guest = !session || session.user.is_anonymous
-
-  async function submit(e: FormEvent) {
-    e.preventDefault()
-    setSent(await fridge.emailLink(email))
-  }
-
-  if (!guest) {
-    return <p className="account">Signed in as {session.user.email} · <button className="link" onClick={fridge.signOut}>Sign out</button></p>
-  }
-  if (sent) return <p className="account">Check your email for the link.</p>
-  return (
-    <form className="account" onSubmit={submit}>
-      <label>{session ? 'Keep this fridge on any device' : 'Already have a fridge?'}
-        <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@example.com" required />
-      </label>
-      <button>Email me a link</button>
-    </form>
   )
 }
