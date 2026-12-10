@@ -22,6 +22,9 @@ Built at Supabase Builder Day, Toronto.
 4. Copy `.env.example` to `.env.local` and fill it in.
 5. `npm install && npm run dev`
 
+## Deploy
+Import the repo at [vercel.com/new](https://vercel.com/new). Vercel detects Vite, so no build settings are needed. Provide the two values from `.env.example` as environment variables (or in a committed `.env.production`).
+
 `npm test` checks the schema, expiry dates and security rules in an in-memory Postgres.
 
 Shelf lives are rough estimates, not food safety advice.
