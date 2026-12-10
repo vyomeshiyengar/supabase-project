@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import Fridge from './Fridge'
 import AddFood from './AddFood'
+import FridgeScan from './FridgeScan'
 import Account from './Account'
 import { useFridge } from './useFridge'
 import ItemList from './ItemList'
@@ -92,6 +93,8 @@ export default function App() {
                 <h2>{session ? 'Your fridge' : 'Sample fridge'}</h2>
                 {!session && <button className="primary" onClick={fridge.start}>Start my own fridge</button>}
               </div>
+
+              {session && <FridgeScan key={session.user.id} catalog={catalog} empty={sorted.length === 0} onAdd={fridge.addMany} onRemove={fridge.remove} />}
 
               {session && <AddFood catalog={catalog} onAdd={(item) => fridge.add([item])} />}
 

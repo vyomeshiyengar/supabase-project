@@ -96,6 +96,18 @@ export function useFridge() {
     async add(rows: NewItem[]) {
       if (supabase && userId) await done(supabase.from('fridge_items').insert(rows))
     },
+    /** Add several things at once and report which rows were created. */
+    async addMany(rows: NewItem[]): Promise<{ id: string; name: string; emoji: string }[]> {
+      if (!supabase || !userId) return []
+      const { data, error } = await supabase.from('fridge_items').insert(rows).select('id, name, emoji')
+      if (error) throw new Error(error.message)
+      await load()
+      return data
+    },
+    /** Delete mistakes outright, so they never count as waste. */
+    async remove(ids: string[]) {
+      if (supabase && userId) await done(supabase.from('fridge_items').delete().in('id', ids))
+    },
     async resolve(id: string, status: 'eaten' | 'tossed') {
       if (!supabase || !userId) return setItems((all) => all.filter((i) => i.id !== id))
       await done(supabase.from('fridge_items').update({ status, resolved_at: new Date().toISOString() }).eq('id', id))

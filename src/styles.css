@@ -253,3 +253,11 @@ input, select { font-size: 16px; min-height: 40px; } /* 16px stops iOS zooming i
   .stage .fridge { max-width: none; }
 }
 .board .spacer { width: 32px; }
+
+/* --- Scan the whole fridge --- */
+.scan { display: grid; gap: 8px; margin-bottom: 16px; }
+.scan label.photo { display: flex; justify-content: center; align-items: center; width: 100%; min-height: 48px; text-align: center; }
+.scan.big label.photo { min-height: 96px; font-size: 1.05rem; }
+.scan p { margin: 0; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; align-items: center; }
+.chips button:not(.link) { min-height: 40px; border-radius: 999px; }

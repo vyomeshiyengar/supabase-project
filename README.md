@@ -13,6 +13,7 @@ Built at Supabase Builder Day, Toronto.
 
 ## Supabase
 - **Database:** `food_catalog` and `fridge_items`. `expires_on` is a generated column, and a trigger fills in the shelf life.
+- **Edge Function + Claude:** one photo of your fridge adds everything in it (and single-food freshness estimates).
 - **Auth:** anonymous sign-in, optionally saved with a nickname and password (no email).
 - **Row Level Security:** each person can only see and change their own fridge.
 - **Edge Functions:** `estimate-freshness` sends the photo to Claude Haiku 5.5. Limited to 10 a day per person and 200 in total.
