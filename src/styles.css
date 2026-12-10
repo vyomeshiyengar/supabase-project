@@ -15,7 +15,7 @@ h1 { margin: 6px auto 10px; max-width: 12em; font-size: clamp(2.6rem, 7vw, 4.8re
 h1 em { font-weight: 400; color: var(--urgent); }
 header p { margin: 0; color: var(--muted); font-size: 1.05rem; }
 .layout { display: grid; grid-template-columns: minmax(260px, 380px) 1fr; gap: 32px; align-items: start; }
-@media (max-width: 760px) { .layout { grid-template-columns: 1fr; } }
+@media (max-width: 900px) { .layout { grid-template-columns: 1fr; } }
 
 button, input, select { font: inherit; color: inherit; }
 button { cursor: pointer; border: 2px solid var(--ink); border-radius: 10px; background: var(--card); padding: 6px 12px; }
@@ -26,7 +26,7 @@ input, select { width: 100%; border: 2px solid #cdbf9f; border-radius: 8px; padd
 label { display: grid; gap: 2px; font-size: .8rem; color: var(--muted); }
 
 .fridge { border: 0; background: none; padding: 0; width: 100%; max-width: 380px; justify-self: center; position: sticky; top: 16px; }
-@media (max-width: 760px) { .fridge { position: static; max-width: 260px; } }
+@media (max-width: 900px) { .fridge { position: static; max-width: 260px; } }
 .fridge svg { width: 100%; overflow: visible; }
 .fridge-hint { display: block; color: var(--muted); font-size: .9rem; }
 .door { transform-box: fill-box; transform-origin: 100% 50%; transition: transform .6s cubic-bezier(.4, .1, .2, 1); }
@@ -122,7 +122,7 @@ button:not(.fridge):not(.link):not(:disabled):hover { transform: translateY(-2px
 .fridge:not(.is-open) svg { animation: bob 4s ease-in-out infinite; }
 @keyframes bob { 50% { transform: translateY(-7px); } }
 
-@media (max-width: 760px) {
+@media (max-width: 900px) {
   .stage { position: relative; top: 0; max-width: 260px; }
   .vine { opacity: .3; width: 38vw; }
   .floaters { display: none; }
@@ -163,7 +163,7 @@ button:not(.fridge):not(.link):not(:disabled):hover { transform: translateY(-2px
 input, select { font-size: 16px; min-height: 40px; } /* 16px stops iOS zooming into fields */
 .fridge, button, label.photo { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
 .panel { scroll-margin-top: 10px; }
-@media (max-width: 760px) {
+@media (max-width: 900px) {
   main { padding: 18px 12px max(32px, env(safe-area-inset-bottom)); }
   .layout { gap: 18px; grid-template-columns: minmax(0, 1fr); }
   header { margin-bottom: 14px; }
@@ -186,7 +186,7 @@ input, select { font-size: 16px; min-height: 40px; } /* 16px stops iOS zooming i
 @media (max-width: 360px) {
   .emoji { display: none; }
 }
-@media (max-width: 760px) {
+@media (max-width: 900px) {
   .panel button:not(.link):not(.code) { min-height: 44px; }
 }
 @media (max-width: 420px) {
@@ -209,4 +209,29 @@ input, select { font-size: 16px; min-height: 40px; } /* 16px stops iOS zooming i
   .badge b { font-size: 1.35rem; }
   .badge small { font-size: .55rem; white-space: nowrap; }
   .what small { font-size: .72rem; }
+}
+
+/* --- Fit every screen --- */
+.layout > .panel { min-width: 0; }
+.what { min-width: 0; }
+/* Two columns: size the fridge so all of it fits in the window's height. */
+@media (min-width: 901px) {
+  .layout { grid-template-columns: minmax(240px, 380px) minmax(0, 1fr); }
+  .stage { max-width: clamp(220px, calc((100vh - 270px) * .62), 380px); }
+}
+/* One column (tablets and phones): keep the panel a readable width. */
+@media (max-width: 900px) {
+  .layout > .panel { width: 100%; max-width: 620px; justify-self: center; }
+}
+@media (min-width: 600px) and (max-width: 900px) {
+  .stage { max-width: 250px; }
+}
+@media (max-width: 1100px) {
+  .floaters { display: none; }
+}
+/* Phones held sideways. */
+@media (max-height: 500px) {
+  header { margin-bottom: 8px; }
+  h1 { font-size: 2.2rem; max-width: none; }
+  .stage { position: relative; top: 0; max-width: 170px; }
 }

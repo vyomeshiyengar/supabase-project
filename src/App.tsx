@@ -18,7 +18,7 @@ export default function App() {
 
   // On phones the list sits below the fridge, so bring it into view after opening.
   useEffect(() => {
-    if (open && window.matchMedia('(max-width: 760px)').matches) {
+    if (open && window.matchMedia('(max-width: 900px)').matches) {
       const timer = setTimeout(() => panel.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 650)
       return () => clearTimeout(timer)
     }
