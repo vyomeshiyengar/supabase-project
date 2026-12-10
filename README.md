@@ -14,7 +14,7 @@ Built at Supabase Builder Day, Toronto.
 - **Database:** `food_catalog` and `fridge_items`. `expires_on` is a generated column, and a trigger fills in the shelf life.
 - **Auth:** anonymous sign-in, optionally upgraded to an email link.
 - **Row Level Security:** each person can only see and change their own fridge.
-- **Edge Functions:** `estimate-freshness` sends the photo to Claude. Limited to 10 a day per person and 200 in total.
+- **Edge Functions:** `estimate-freshness` sends the photo to Claude Haiku 5.5. Limited to 10 a day per person and 200 in total.
 - **Realtime:** changes appear on every device signed into the same fridge.
 
 ## Setup
