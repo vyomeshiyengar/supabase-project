@@ -244,3 +244,11 @@ input, select { font-size: 16px; min-height: 40px; } /* 16px stops iOS zooming i
   .add .grow, .add .verdict { grid-column: 1 / -1; }
   .add label.photo { justify-content: center; align-self: stretch; }
 }
+
+/* --- Bigger fridge, more breathing room on laptops --- */
+@media (min-width: 901px) {
+  main { max-width: 1360px; }
+  .layout { grid-template-columns: clamp(270px, 36vw, 480px) minmax(0, 1fr); column-gap: clamp(48px, 7vw, 112px); }
+  .stage { max-width: clamp(270px, calc((100vh - 130px) * .64), 480px); }
+  .stage .fridge { max-width: none; }
+}
