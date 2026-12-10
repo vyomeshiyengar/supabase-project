@@ -36,8 +36,8 @@ export default function App() {
 
       <div className="layout">
         <div className="stage">
-          <svg className="ribbon" viewBox="0 0 400 260" aria-hidden="true">
-            <path d="M30 240C30 90 130 30 210 50s50 130 100 150 60-10 70-10" pathLength={1} />
+          <svg className="ribbon" viewBox="0 0 400 90" aria-hidden="true">
+            <path d="M16 62C70 20 130 20 190 50s130 36 194-22" pathLength={1} />
           </svg>
           <Fridge open={open} onToggle={() => setOpen(!open)} items={sorted} />
         </div>
