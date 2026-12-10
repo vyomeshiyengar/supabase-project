@@ -138,3 +138,11 @@ button:not(.fridge):not(.link):not(:disabled):hover { transform: translateY(-2px
   * { animation: none !important; transition: none !important; }
   .vine path { stroke-dashoffset: 0; }
 }
+
+/* --- Photo estimate --- */
+.add label.photo { width: auto; display: inline-flex; align-items: center; cursor: pointer; border: 2px dashed var(--ink); border-radius: 10px; padding: 7px 12px; font-size: .9rem; font-weight: 650; color: var(--ink); }
+.add label.photo.off { opacity: .45; cursor: default; }
+.photo input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.photo:focus-within { outline: 2px solid var(--fresh); }
+.verdict { flex-basis: 100%; margin: 0; font-size: .8rem; color: var(--muted); }
+.verdict.no { color: var(--expired); font-weight: 650; }

@@ -6,6 +6,7 @@ Built at Supabase Builder Day, Toronto.
 
 ## How it works
 - Pick a food and the day you bought it. The expiry date comes from a catalog of typical shelf lives (fridge, freezer or pantry), and you can override it.
+- Or name the food and add a photo: Claude estimates the days left, or says it isn't possible.
 - Mark things as used (✓) or thrown out (🗑).
 - Try the sample fridge without signing in, or start your own in one click.
 
@@ -13,6 +14,7 @@ Built at Supabase Builder Day, Toronto.
 - **Database:** `food_catalog` and `fridge_items`. `expires_on` is a generated column, and a trigger fills in the shelf life.
 - **Auth:** anonymous sign-in, optionally upgraded to an email link.
 - **Row Level Security:** each person can only see and change their own fridge.
+- **Edge Functions:** `estimate-freshness` sends the photo to Claude. Limited to 10 a day per person and 200 in total.
 - **Realtime:** changes appear on every device signed into the same fridge.
 
 ## Setup
@@ -21,6 +23,11 @@ Built at Supabase Builder Day, Toronto.
 3. Set your app's address under **Authentication → URL Configuration** (needed for email links).
 4. Copy `.env.example` to `.env.local` and fill it in.
 5. `npm install && npm run dev`
+
+## Photo estimates
+1. Run `supabase/migrations/20261210180000_photo_limit.sql` in the SQL editor.
+2. Deploy `supabase/functions/estimate-freshness` as an Edge Function with that name.
+3. Add the secret `ANTHROPIC_API_KEY` under Edge Functions → Secrets.
 
 ## Deploy
 Import the repo at [vercel.com/new](https://vercel.com/new). Vercel detects Vite, so no build settings are needed. Provide the two values from `.env.example` as environment variables (or in a committed `.env.production`).

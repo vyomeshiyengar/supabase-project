@@ -37,3 +37,15 @@ assert.equal((await db.query(`update fridge_items set status = 'eaten'`)).affect
 await assert.rejects(db.query(`insert into fridge_items (user_id, name) values ('${alice}', 'sneaky')`), /row-level security/)
 
 console.log('Database checks passed')
+
+// Photo limit: 10 a day per person, table itself unreadable.
+await db.exec(`reset role`)
+await db.exec(readFileSync('supabase/migrations/20261210180000_photo_limit.sql', 'utf8'))
+await db.exec(`set role authenticated; set test.uid = '${alice}'`)
+const take = async () => (await db.query('select take_photo_credit() as ok')).rows[0].ok
+for (let i = 0; i < 10; i++) assert.equal(await take(), true)
+assert.equal(await take(), false, '11th photo is refused')
+await assert.rejects(db.query('delete from photo_checks'), /permission denied|row-level/).catch(async () => {
+  assert.equal(await take(), false, 'cannot reset your own limit')
+})
+console.log('Photo limit checks passed')
