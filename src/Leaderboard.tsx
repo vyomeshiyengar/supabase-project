@@ -1,18 +1,12 @@
 import { useCallback, useEffect, useState, type FormEvent } from 'react'
 import { supabase } from './supabase'
 
-type Row = { nickname: string; code: string; is_me: boolean; streak: number | null; added_days_ago: number | null; sample?: boolean }
+type Row = { nickname: string; code: string; is_me: boolean; streak: number | null; sample?: boolean }
 
 // Made-up demo people so a new board is not empty. Never stored in the database.
-const SAMPLES: Row[] = ([['Maya', 12, 0], ['Jordan', 8, 1], ['Priya', 5, 0], ['Sam', 2, 3]] as const).map(
-  ([nickname, streak, added_days_ago]) => ({ nickname, code: `sample-${nickname}`, is_me: false, streak, added_days_ago, sample: true }),
+const SAMPLES: Row[] = ([['Maya', 12], ['Jordan', 8], ['Priya', 5], ['Sam', 2]] as const).map(
+  ([nickname, streak]) => ({ nickname, code: `sample-${nickname}`, is_me: false, streak, sample: true }),
 )
-
-function added(days: number | null) {
-  if (days === null) return 'nothing added yet'
-  if (days <= 0) return 'added something today'
-  return days === 1 ? 'added something yesterday' : `added something ${days} days ago`
-}
 
 /** `version` changes when your own food changes. */
 export default function Leaderboard({ signedIn, version }: { signedIn: boolean; version: string }) {
@@ -97,11 +91,10 @@ export default function Leaderboard({ signedIn, version }: { signedIn: boolean; 
               <span className="rank">{n + 1}</span>
               <span className="what">
                 <strong>{row.nickname}{row.is_me && ' (you)'}</strong>
-                <small>{added(row.added_days_ago)}</small>
               </span>
               <span className="streak">
                 <b>{row.streak ?? '–'}</b>
-                <small>{row.streak === null ? 'no food yet' : `day${row.streak === 1 ? '' : 's'}${row.streak > 0 ? ' 🔥' : ''}`}</small>
+                <small>{row.streak === null ? 'no food yet' : `day${row.streak === 1 ? '' : 's'} of no waste${row.streak > 0 ? ' 🔥' : ''}`}</small>
               </span>
               {!row.is_me && !row.sample ? (
                 <button className="link" aria-label={`Remove ${row.nickname}`} onClick={() => call('remove_friend', { p_code: row.code })}>✕</button>
