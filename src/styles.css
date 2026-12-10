@@ -202,3 +202,11 @@ input, select { font-size: 16px; min-height: 40px; } /* 16px stops iOS zooming i
 .account > strong, .account > small, .account > .link:not(:only-of-type) { flex-basis: 100%; text-align: left; }
 .account > small { color: var(--muted); }
 .account label { min-width: 130px; }
+@media (max-width: 420px) {
+  .items li { gap: 5px; }
+  .items li button { min-width: 36px; }
+  .badge { min-width: 54px; padding: 4px 5px; }
+  .badge b { font-size: 1.35rem; }
+  .badge small { font-size: .55rem; white-space: nowrap; }
+  .what small { font-size: .72rem; }
+}
