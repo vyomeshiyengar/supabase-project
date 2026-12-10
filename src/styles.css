@@ -1,15 +1,19 @@
 :root {
   --beige: #f3e9d6; --card: #fffaf0; --ink: #2c3a4a; --muted: #6b6459;
   --expired: #b3261e; --urgent: #e4572e; --soon: #e8a317; --fresh: #4c8c4a;
-  font-family: ui-rounded, "Nunito", system-ui, sans-serif;
+  --serif: "Fraunces Variable", Georgia, serif;
+  --sans: "Instrument Sans Variable", system-ui, sans-serif;
+  font-family: var(--sans);
   color: var(--ink); background: var(--beige); color-scheme: light;
 }
 * { box-sizing: border-box; }
 body { margin: 0; }
 main { max-width: 1080px; margin: 0 auto; padding: 24px 20px 48px; }
-header { text-align: center; }
-h1 { margin: 0; font-size: 2.2rem; }
-header p { margin: 4px 0 20px; color: var(--muted); }
+header { text-align: center; margin-bottom: 28px; }
+h1, h2, h3 { font-family: var(--serif); letter-spacing: -.02em; }
+h1 { margin: 6px auto 10px; max-width: 12em; font-size: clamp(2.6rem, 7vw, 4.8rem); line-height: .98; font-weight: 650; }
+h1 em { font-weight: 400; color: var(--urgent); }
+header p { margin: 0; color: var(--muted); font-size: 1.05rem; }
 .layout { display: grid; grid-template-columns: minmax(260px, 380px) 1fr; gap: 32px; align-items: start; }
 @media (max-width: 760px) { .layout { grid-template-columns: 1fr; } }
 
@@ -36,8 +40,8 @@ label { display: grid; gap: 2px; font-size: .8rem; color: var(--muted); }
 .dot.soon { fill: var(--soon); } .dot.fresh { fill: var(--fresh); }
 
 .panel { background: var(--card); border: 3px solid var(--ink); border-radius: 18px; padding: 20px; box-shadow: 6px 6px 0 #d8cbb2; }
-.panel h2 { margin: 0; }
-.closed { text-align: center; padding: 60px 10px; }
+.panel h2 { margin: 0; font-size: 2rem; line-height: 1.1; }
+.closed { text-align: center; padding: 28px 10px; }
 .panel-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
 .add { display: flex; flex-wrap: wrap; gap: 8px; align-items: end; margin-bottom: 14px; }
 .add label { width: 130px; }
@@ -64,4 +68,73 @@ label { display: grid; gap: 2px; font-size: .8rem; color: var(--muted); }
   .items li button { padding: 2px 6px; }
   .badge { padding: 3px 7px; font-size: .72rem; }
   .emoji { font-size: 1.4rem; }
+}
+
+/* --- Visual hierarchy --- */
+body { overflow-x: hidden; }
+main { position: relative; z-index: 1; }
+.eyebrow { display: inline-block; font-size: .75rem; font-weight: 700; letter-spacing: .22em; text-transform: uppercase; color: var(--fresh); }
+.group h3 { display: flex; align-items: baseline; gap: 10px; margin: 22px 0 2px; font-size: 1.35rem; font-style: italic; font-weight: 500; }
+.group h3 span { font: 700 .75rem var(--sans); font-style: normal; color: var(--muted); }
+.group.now h3 { color: var(--urgent); font-size: 1.7rem; }
+.what strong { font-size: 1.05rem; font-weight: 650; }
+.badge { display: grid; justify-items: center; min-width: 76px; border-radius: 12px; padding: 4px 8px; line-height: 1.1; }
+.badge b { font: 650 1.55rem var(--serif); }
+.badge small { font-size: .62rem; letter-spacing: .06em; text-transform: uppercase; }
+button.primary { font-weight: 650; padding: 9px 18px; }
+button { transition: transform .15s, box-shadow .15s; }
+button:not(.fridge):not(.link):not(:disabled):hover { transform: translateY(-2px); box-shadow: 0 3px 0 #cdbf9f; }
+
+/* --- Ticker (after spade.com) --- */
+.ticker { overflow: hidden; background: var(--ink); color: var(--beige); white-space: nowrap; padding: 7px 0; font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; }
+.ticker div { display: inline-flex; animation: ticker 38s linear infinite; }
+.ticker span { padding: 0 20px; }
+.ticker span::after { content: "✳"; margin-left: 40px; color: var(--soon); }
+@keyframes ticker { to { transform: translateX(-50%); } }
+
+/* --- Vines that draw themselves (after vineventures.com) --- */
+.vine { position: absolute; top: 20px; width: min(26vw, 300px); fill: none; stroke: var(--fresh); stroke-width: 2; stroke-linecap: round; opacity: .55; pointer-events: none; }
+.vine.left { left: 0; }
+.vine.right { right: 0; transform: scaleX(-1); }
+.vine path { stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 2.4s ease-out forwards; }
+.vine path:nth-child(n+2) { animation-delay: .9s; }
+.vine path:nth-child(n+5) { animation-delay: 1.5s; }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+
+/* --- Drifting food (after melius.com) --- */
+.floaters span { position: absolute; font-size: 2rem; pointer-events: none; animation: drift 6s ease-in-out infinite alternate; }
+@keyframes drift { from { transform: translateY(-8px) rotate(-9deg); } to { transform: translateY(12px) rotate(9deg); } }
+
+/* --- Ribbon that draws behind the fridge (after arcord.studio) --- */
+.stage { position: sticky; top: 16px; justify-self: center; width: 100%; max-width: 380px; isolation: isolate; }
+.ribbon { position: absolute; z-index: -1; top: 18%; left: -18%; width: 136%; fill: none; stroke: #dfcca6; stroke-width: 46; stroke-linecap: round; pointer-events: none; }
+.ribbon path { stroke-dasharray: 1 1.2; animation: ribbon 2s .3s cubic-bezier(.6, 0, .2, 1) backwards; }
+@keyframes ribbon { from { stroke-dashoffset: 1; } }
+.stage .fridge { position: static; }
+
+/* --- Typed label and focusing headline (after carmelobisignano.com) --- */
+.typed { overflow: hidden; white-space: nowrap; vertical-align: bottom; border-right: 2px solid var(--fresh); width: calc(19ch + 2.5em); font-family: ui-monospace, monospace; letter-spacing: .12em; animation: type 1.4s steps(19) backwards, caret .8s step-end 6; }
+@keyframes type { from { width: 0; } }
+@keyframes caret { 50% { border-color: transparent; } }
+.word { display: inline-block; animation: focus .9s backwards; }
+@keyframes focus { from { opacity: 0; filter: blur(12px); transform: translateY(18px); } }
+
+/* --- Cards that slide in (after cofounder.co) --- */
+.alerts { list-style: none; margin: 18px auto; padding: 0; max-width: 360px; text-align: left; }
+.alerts li { display: flex; gap: 12px; align-items: center; margin-top: 10px; padding: 10px 14px; background: #fff; border: 1px solid #e5d8bb; border-radius: 14px; box-shadow: 0 8px 20px #6b645922; animation: slide .6s cubic-bezier(.2, .8, .2, 1) backwards; }
+.alerts small { display: block; color: var(--muted); }
+@keyframes slide { from { opacity: 0; transform: translateX(46px); } }
+.items li { animation: rise .5s backwards; }
+@keyframes rise { from { opacity: 0; translate: 0 16px; } }
+.fridge:not(.is-open) svg { animation: bob 4s ease-in-out infinite; }
+@keyframes bob { 50% { transform: translateY(-7px); } }
+
+@media (max-width: 760px) {
+  .stage { position: relative; top: 0; max-width: 260px; }
+  .vine { opacity: .3; width: 38vw; }
+  .floaters { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+  .vine path { stroke-dashoffset: 0; }
 }

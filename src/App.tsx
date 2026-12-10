@@ -2,7 +2,9 @@ import { useState, type FormEvent } from 'react'
 import Fridge from './Fridge'
 import AddFood from './AddFood'
 import { useFridge } from './useFridge'
-import { daysLabel, daysLeft, freshness, shortDate } from './dates'
+import ItemList from './ItemList'
+import { Decor, Ticker } from './Decor'
+import { daysLabel, daysLeft } from './dates'
 import { sampleItems } from './sample'
 
 export default function App() {
@@ -19,14 +21,26 @@ export default function App() {
   })))
 
   return (
+    <>
+    <Ticker items={sorted} />
+    <Decor />
     <main>
       <header>
-        <h1>Virtual Fridge</h1>
-        <p>{urgent > 0 ? `${urgent} thing${urgent > 1 ? 's' : ''} to use up now.` : 'Eat it before it goes bad.'}</p>
+        <span className="eyebrow typed">Your virtual fridge</span>
+        <h1>
+          {['Eat', 'it', 'before', 'it'].map((w, n) => <span key={n}><span className="word" style={{ animationDelay: `${n * 110}ms` }}>{w}</span> </span>)}
+          <em className="word" style={{ animationDelay: '440ms' }}>goes bad.</em>
+        </h1>
+        <p>{urgent > 0 ? `${urgent} thing${urgent > 1 ? 's' : ''} to use up now.` : 'Everything is looking fresh.'}</p>
       </header>
 
       <div className="layout">
-        <Fridge open={open} onToggle={() => setOpen(!open)} items={sorted} />
+        <div className="stage">
+          <svg className="ribbon" viewBox="0 0 400 260" aria-hidden="true">
+            <path d="M30 240C30 90 130 30 210 50s50 130 100 150 60-10 70-10" pathLength={1} />
+          </svg>
+          <Fridge open={open} onToggle={() => setOpen(!open)} items={sorted} />
+        </div>
 
         <section className="panel">
           {error && <p className="error" role="alert">{error}</p>}
@@ -35,6 +49,14 @@ export default function App() {
             <div className="closed">
               <h2>What's in there?</h2>
               <p>Open the fridge to see everything you have and how many days each thing has left.</p>
+              <ul className="alerts">
+                {sorted.slice(0, 3).map((item, n) => (
+                  <li key={item.id} style={{ animationDelay: `${600 + n * 250}ms` }}>
+                    <span className="emoji">{item.emoji}</span>
+                    <span><strong>{item.name}</strong><small>{daysLabel(daysLeft(item.expires_on))}</small></span>
+                  </li>
+                ))}
+              </ul>
               <button className="primary" onClick={() => setOpen(true)}>Open the fridge</button>
             </div>
           ) : (
@@ -53,23 +75,7 @@ export default function App() {
                 </div>
               )}
 
-              <ul className="items">
-                {sorted.map((item) => {
-                  const days = daysLeft(item.expires_on)
-                  return (
-                    <li key={item.id}>
-                      <span className="emoji">{item.emoji}</span>
-                      <span className="what">
-                        <strong>{item.name}</strong>
-                        <small>{item.location} · bought {shortDate(item.purchased_on)}</small>
-                      </span>
-                      <span className={`badge ${freshness(days)}`}>{daysLabel(days)}</span>
-                      <button title="Used it" aria-label={`Used ${item.name}`} onClick={() => fridge.resolve(item.id, 'eaten')}>✓</button>
-                      <button title="Threw it out" aria-label={`Threw out ${item.name}`} onClick={() => fridge.resolve(item.id, 'tossed')}>🗑</button>
-                    </li>
-                  )
-                })}
-              </ul>
+              <ItemList items={sorted} onResolve={fridge.resolve} />
               <p className="note">Dates are rough estimates. Check smell and packaging before you eat.</p>
               <Account fridge={fridge} />
             </>
@@ -77,6 +83,7 @@ export default function App() {
         </section>
       </div>
     </main>
+    </>
   )
 }
 
