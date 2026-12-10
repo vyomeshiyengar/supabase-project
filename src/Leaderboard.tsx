@@ -3,7 +3,7 @@ import { supabase } from './supabase'
 
 type Row = { nickname: string; code: string; is_me: boolean; streak: number | null; added_days_ago: number | null; sample?: boolean }
 
-// Made-up people so a new board is not empty. Shown with a "sample" tag, never stored.
+// Made-up demo people so a new board is not empty. Never stored in the database.
 const SAMPLES: Row[] = ([['Maya', 12, 0], ['Jordan', 8, 1], ['Priya', 5, 0], ['Sam', 2, 3]] as const).map(
   ([nickname, streak, added_days_ago]) => ({ nickname, code: `sample-${nickname}`, is_me: false, streak, added_days_ago, sample: true }),
 )
@@ -96,7 +96,7 @@ export default function Leaderboard({ signedIn, version }: { signedIn: boolean; 
             <li key={row.code} className={row.is_me ? 'me' : ''} style={{ animationDelay: `${n * 60}ms` }}>
               <span className="rank">{n + 1}</span>
               <span className="what">
-                <strong>{row.nickname}{row.is_me && ' (you)'}{row.sample && <em className="tag">sample</em>}</strong>
+                <strong>{row.nickname}{row.is_me && ' (you)'}</strong>
                 <small>{added(row.added_days_ago)}</small>
               </span>
               <span className="streak">
