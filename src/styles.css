@@ -1,0 +1,58 @@
+:root {
+  --beige: #f3e9d6; --card: #fffaf0; --ink: #2c3a4a; --muted: #6b6459;
+  --expired: #b3261e; --urgent: #e4572e; --soon: #e8a317; --fresh: #4c8c4a;
+  font-family: ui-rounded, "Nunito", system-ui, sans-serif;
+  color: var(--ink); background: var(--beige); color-scheme: light;
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+main { max-width: 1080px; margin: 0 auto; padding: 24px 20px 48px; }
+header { text-align: center; }
+h1 { margin: 0; font-size: 2.2rem; }
+header p { margin: 4px 0 20px; color: var(--muted); }
+.layout { display: grid; grid-template-columns: minmax(260px, 380px) 1fr; gap: 32px; align-items: start; }
+@media (max-width: 760px) { .layout { grid-template-columns: 1fr; } }
+
+button, input, select { font: inherit; color: inherit; }
+button { cursor: pointer; border: 2px solid var(--ink); border-radius: 10px; background: var(--card); padding: 6px 12px; }
+button:disabled { opacity: .5; cursor: default; }
+button.primary { background: var(--ink); color: #fff; }
+button.link { border: 0; background: none; padding: 0; text-decoration: underline; }
+input, select { width: 100%; border: 2px solid #cdbf9f; border-radius: 8px; padding: 6px 8px; background: #fff; }
+label { display: grid; gap: 2px; font-size: .8rem; color: var(--muted); }
+
+.fridge { border: 0; background: none; padding: 0; width: 100%; max-width: 380px; justify-self: center; position: sticky; top: 16px; }
+@media (max-width: 760px) { .fridge { position: static; max-width: 260px; } }
+.fridge svg { width: 100%; overflow: visible; }
+.fridge-hint { display: block; color: var(--muted); font-size: .9rem; }
+.door { transform-box: fill-box; transform-origin: 100% 50%; transition: transform .6s cubic-bezier(.4, .1, .2, 1); }
+.fridge:not(.is-open):hover .door { transform: scaleX(.97); }
+/* Swing the door past its hinge so it stands open to the right. */
+.fridge.is-open .door { transform: scaleX(-.2) skewY(-9deg); }
+.inside { opacity: 0; transition: opacity .3s; }
+.is-open .inside { opacity: 1; }
+.dot { stroke: #fff; stroke-width: 2; }
+.dot.expired { fill: var(--expired); } .dot.urgent { fill: var(--urgent); }
+.dot.soon { fill: var(--soon); } .dot.fresh { fill: var(--fresh); }
+
+.panel { background: var(--card); border: 3px solid var(--ink); border-radius: 18px; padding: 20px; box-shadow: 6px 6px 0 #d8cbb2; }
+.panel h2 { margin: 0; }
+.closed { text-align: center; padding: 60px 10px; }
+.panel-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+.add { display: flex; flex-wrap: wrap; gap: 8px; align-items: end; margin-bottom: 14px; }
+.add label { width: 130px; }
+.add .grow { flex: 1; min-width: 160px; }
+.items { list-style: none; margin: 0; padding: 0; }
+.items li { display: flex; align-items: center; gap: 10px; padding: 10px 0; border-bottom: 1px dashed #d8cbb2; }
+.items li button { padding: 2px 9px; border-width: 1px; }
+.emoji { font-size: 1.7rem; }
+.what { flex: 1; min-width: 0; display: grid; }
+.what strong { overflow-wrap: anywhere; }
+.what small, .note { color: var(--muted); font-size: .8rem; }
+.badge { color: #fff; border-radius: 999px; padding: 3px 10px; font-size: .8rem; font-weight: 700; white-space: nowrap; }
+.badge.expired { background: var(--expired); } .badge.urgent { background: var(--urgent); }
+.badge.soon { background: var(--soon); color: var(--ink); } .badge.fresh { background: var(--fresh); }
+.empty { text-align: center; padding: 20px; }
+.error { background: #fde7e4; color: var(--expired); border-radius: 8px; padding: 8px 12px; }
+.account { display: flex; gap: 8px; align-items: end; flex-wrap: wrap; font-size: .85rem; margin: 14px 0 0; }
+.account label { flex: 1; min-width: 200px; }
