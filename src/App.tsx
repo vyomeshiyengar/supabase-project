@@ -83,8 +83,8 @@ export default function App() {
                     <h2>Streaks</h2>
                     {!session && <button className="primary" onClick={fridge.start}>Start my own fridge</button>}
                   </div>
-                  {session ? <Leaderboard key={session.user.id} version={items.map((i) => i.id).join()} />
-                    : <p>Start your fridge to compete with friends on who goes longest without wasting food.</p>}
+                  {!session && <p>Start your fridge to compete with friends on who goes longest without wasting food.</p>}
+                  <Leaderboard key={session?.user.id ?? 'guest'} signedIn={Boolean(session)} version={items.map((i) => i.id).join()} />
                 </>
               ) : (
               <>

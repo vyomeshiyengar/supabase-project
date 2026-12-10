@@ -252,3 +252,5 @@ input, select { font-size: 16px; min-height: 40px; } /* 16px stops iOS zooming i
   .stage { max-width: clamp(270px, calc((100vh - 130px) * .64), 480px); }
   .stage .fridge { max-width: none; }
 }
+.tag { margin-left: 8px; padding: 1px 7px; border: 1px solid #cdbf9f; border-radius: 999px; font: 600 .65rem var(--sans); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); vertical-align: middle; }
+.board .spacer { width: 32px; }
