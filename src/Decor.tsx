@@ -1,17 +1,3 @@
-import { daysLabel, daysLeft } from './dates'
-import type { Item } from './types'
-
-export function Ticker({ items }: { items: Item[] }) {
-  if (items.length === 0) return null
-  const words = items.slice(0, 8).map((i) => `${i.name}: ${daysLabel(daysLeft(i.expires_on))}`)
-  // Listed twice so the loop has no gap.
-  return (
-    <div className="ticker" aria-hidden="true">
-      <div>{[...words, ...words, ...words, ...words].map((w, n) => <span key={n}>{w}</span>)}</div>
-    </div>
-  )
-}
-
 const VINE = [
   'M0 30C60 38 92 78 150 80S240 52 292 96',
   'M62 48c4 30-6 52-30 70',

@@ -85,13 +85,6 @@ button.primary { font-weight: 650; padding: 9px 18px; }
 button { transition: transform .15s, box-shadow .15s; }
 button:not(.fridge):not(.link):not(:disabled):hover { transform: translateY(-2px); box-shadow: 0 3px 0 #cdbf9f; }
 
-/* --- Ticker (after spade.com) --- */
-.ticker { overflow: hidden; background: var(--ink); color: var(--beige); white-space: nowrap; padding: 7px 0; font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; }
-.ticker div { display: inline-flex; animation: ticker 38s linear infinite; }
-.ticker span { padding: 0 20px; }
-.ticker span::after { content: "✳"; margin-left: 40px; color: var(--soon); }
-@keyframes ticker { to { transform: translateX(-50%); } }
-
 /* --- Vines that draw themselves (after vineventures.com) --- */
 .vine { position: absolute; top: 20px; width: min(26vw, 300px); fill: none; stroke: var(--fresh); stroke-width: 2; stroke-linecap: round; opacity: .55; pointer-events: none; }
 .vine.left { left: 0; }

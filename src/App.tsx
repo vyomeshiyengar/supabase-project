@@ -3,7 +3,7 @@ import Fridge from './Fridge'
 import AddFood from './AddFood'
 import { useFridge } from './useFridge'
 import ItemList from './ItemList'
-import { Decor, Ticker } from './Decor'
+import { Decor } from './Decor'
 import { daysLabel, daysLeft } from './dates'
 import { sampleItems } from './sample'
 
@@ -22,7 +22,6 @@ export default function App() {
 
   return (
     <>
-    <Ticker items={sorted} />
     <Decor />
     <main>
       <header>
