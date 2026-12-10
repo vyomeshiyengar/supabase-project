@@ -2,7 +2,7 @@ import { useState, type FormEvent } from 'react'
 import Fridge from './Fridge'
 import AddFood from './AddFood'
 import { useFridge } from './useFridge'
-import { daysLabel, daysLeft, freshness } from './dates'
+import { daysLabel, daysLeft, freshness, shortDate } from './dates'
 import { sampleItems } from './sample'
 
 export default function App() {
@@ -61,7 +61,7 @@ export default function App() {
                       <span className="emoji">{item.emoji}</span>
                       <span className="what">
                         <strong>{item.name}</strong>
-                        <small>{item.location} · bought {item.purchased_on}</small>
+                        <small>{item.location} · bought {shortDate(item.purchased_on)}</small>
                       </span>
                       <span className={`badge ${freshness(days)}`}>{daysLabel(days)}</span>
                       <button title="Used it" aria-label={`Used ${item.name}`} onClick={() => fridge.resolve(item.id, 'eaten')}>✓</button>

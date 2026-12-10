@@ -15,6 +15,11 @@ export function daysLeft(expiresOn: string): number {
   return Math.round((Date.parse(expiresOn) - Date.parse(today())) / DAY)
 }
 
+/** "Dec 4" */
+export function shortDate(date: string): string {
+  return new Date(date).toLocaleDateString('en-CA', { month: 'short', day: 'numeric', timeZone: 'UTC' })
+}
+
 export type Freshness = 'expired' | 'urgent' | 'soon' | 'fresh'
 
 export function freshness(days: number): Freshness {
