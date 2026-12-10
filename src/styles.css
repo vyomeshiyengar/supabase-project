@@ -100,7 +100,7 @@ button:not(.fridge):not(.link):not(:disabled):hover { transform: translateY(-2px
 
 /* --- Ribbon that draws behind the fridge (after arcord.studio) --- */
 .stage { position: sticky; top: 16px; justify-self: center; width: 100%; max-width: 380px; isolation: isolate; }
-.ribbon { position: absolute; z-index: -1; bottom: -4px; left: -25%; width: 150%; fill: none; stroke: #dfcca6; stroke-width: 26; stroke-linecap: round; pointer-events: none; }
+.ribbon { position: absolute; z-index: -1; bottom: -4px; left: 0; width: 100%; fill: none; stroke: #dfcca6; stroke-width: 26; stroke-linecap: round; pointer-events: none; }
 .ribbon path { stroke-dasharray: 1 1.2; animation: ribbon 2s .3s cubic-bezier(.6, 0, .2, 1) backwards; }
 @keyframes ribbon { from { stroke-dashoffset: 1; } }
 .stage .fridge { position: static; }
