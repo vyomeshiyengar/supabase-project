@@ -1,8 +1,9 @@
-import { useState, type FormEvent } from 'react'
+import { useEffect, useRef, useState, type FormEvent } from 'react'
 import Fridge from './Fridge'
 import AddFood from './AddFood'
 import { useFridge } from './useFridge'
 import ItemList from './ItemList'
+import Leaderboard from './Leaderboard'
 import { Decor } from './Decor'
 import { daysLabel, daysLeft } from './dates'
 import { sampleItems } from './sample'
@@ -11,6 +12,16 @@ export default function App() {
   const fridge = useFridge()
   const { session, items, catalog, error } = fridge
   const [open, setOpen] = useState(false)
+  const [tab, setTab] = useState<'food' | 'friends'>('food')
+  const panel = useRef<HTMLElement>(null)
+
+  // On phones the list sits below the fridge, so bring it into view after opening.
+  useEffect(() => {
+    if (open && window.matchMedia('(max-width: 760px)').matches) {
+      const timer = setTimeout(() => panel.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 650)
+      return () => clearTimeout(timer)
+    }
+  }, [open])
 
   const sorted = [...items].sort((a, b) => a.expires_on.localeCompare(b.expires_on))
   const urgent = items.filter((i) => daysLeft(i.expires_on) <= 2).length
@@ -41,7 +52,7 @@ export default function App() {
           <Fridge open={open} onToggle={() => setOpen(!open)} items={sorted} />
         </div>
 
-        <section className="panel">
+        <section className="panel" ref={panel}>
           {error && <p className="error" role="alert">{error}</p>}
 
           {!open ? (
@@ -60,6 +71,22 @@ export default function App() {
             </div>
           ) : (
             <>
+              <div className="tabs" role="tablist">
+                <button role="tab" aria-selected={tab === 'food'} onClick={() => setTab('food')}>Fridge</button>
+                <button role="tab" aria-selected={tab === 'friends'} onClick={() => setTab('friends')}>Leaderboard</button>
+              </div>
+
+              {tab === 'friends' ? (
+                <>
+                  <div className="panel-head">
+                    <h2>Streaks</h2>
+                    {!session && <button className="primary" onClick={fridge.start}>Start my own fridge</button>}
+                  </div>
+                  {session ? <Leaderboard key={session.user.id} version={items.map((i) => i.id).join()} />
+                    : <p>Start your fridge to compete with friends on who goes longest without wasting food.</p>}
+                </>
+              ) : (
+              <>
               <div className="panel-head">
                 <h2>{session ? 'Your fridge' : 'Sample fridge'}</h2>
                 {!session && <button className="primary" onClick={fridge.start}>Start my own fridge</button>}
@@ -76,6 +103,8 @@ export default function App() {
 
               <ItemList items={sorted} onResolve={fridge.resolve} />
               <p className="note">Dates are rough estimates. Check smell and packaging before you eat.</p>
+              </>
+              )}
               <Account fridge={fridge} />
             </>
           )}

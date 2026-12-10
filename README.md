@@ -8,6 +8,7 @@ Built at Supabase Builder Day, Toronto.
 - Pick a food and the day you bought it. The expiry date comes from a catalog of typical shelf lives (fridge, freezer or pantry), and you can override it.
 - Or name the food and add a photo: Claude estimates the days left, or says it isn't possible.
 - Mark things as used (✓) or thrown out (🗑).
+- Add friends with a six-character code and compare streaks of days without wasted food.
 - Try the sample fridge without signing in, or start your own in one click.
 
 ## Supabase
@@ -28,6 +29,9 @@ Built at Supabase Builder Day, Toronto.
 1. Run `supabase/migrations/20261210180000_photo_limit.sql` in the SQL editor.
 2. Deploy `supabase/functions/estimate-freshness` as an Edge Function with that name.
 3. Add the secret `ANTHROPIC_API_KEY` under Edge Functions → Secrets.
+
+## Leaderboard
+Run `supabase/migrations/20261210181500_leaderboard.sql` in the SQL editor.
 
 ## Deploy
 Import the repo at [vercel.com/new](https://vercel.com/new). Vercel detects Vite, so no build settings are needed. Provide the two values from `.env.example` as environment variables (or in a committed `.env.production`).

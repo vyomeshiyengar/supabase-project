@@ -49,3 +49,36 @@ await assert.rejects(db.query('delete from photo_checks'), /permission denied|ro
   assert.equal(await take(), false, 'cannot reset your own limit')
 })
 console.log('Photo limit checks passed')
+
+// Leaderboard: streaks, friends and privacy.
+await db.exec(`reset role`)
+await db.exec(readFileSync('supabase/migrations/20261210181500_leaderboard.sql', 'utf8'))
+const as = (id) => db.exec(`set role authenticated; set test.uid = '${id}'`)
+const board = async () => (await db.query('select * from leaderboard()')).rows
+await db.exec(`reset role; delete from fridge_items`)
+// Alice: first item 10 days ago, nothing wasted. Bob: threw something out 3 days ago.
+await db.exec(`
+  insert into fridge_items (user_id, name, shelf_life_days, created_at) values ('${alice}', 'Eggs', 400, now() - interval '10 days');
+  insert into fridge_items (user_id, name, shelf_life_days, created_at, status, resolved_at)
+    values ('${bob}', 'Milk', 400, now() - interval '10 days', 'tossed', now() - interval '3 days');
+`)
+await as(alice); await db.query(`select set_nickname('Alice')`)
+await as(bob); await db.query(`select set_nickname('Bob')`)
+assert.equal((await board()).length, 1, 'strangers are not on your board')
+const code = (await board())[0].code
+await as(alice); await db.query('select add_friend($1)', [code.toLowerCase()])
+assert.deepEqual((await board()).map((r) => [r.nickname, r.streak, r.is_me]), [['Alice', 10, true], ['Bob', 3, false]])
+assert.deepEqual(Object.keys((await board())[0]), ['nickname', 'code', 'is_me', 'streak', 'added_days_ago'])
+await assert.rejects(db.query(`select add_friend('NOPE00')`), /No one has that code/)
+await assert.rejects(db.query('select * from profiles').then((r) => { if (!r.rows.length) throw new Error('hidden') }), /hidden|permission/)
+// Adding food that is already past its date does not break a streak; letting food expire does.
+await db.query(`insert into fridge_items (name, purchased_on, shelf_life_days) values ('Old', current_date - 9, 1)`)
+assert.equal((await board())[0].streak, 10)
+await db.exec(`reset role; update fridge_items set created_at = now() - interval '10 days' where name = 'Old'`)
+await as(alice)
+await db.exec(`reset role; update fridge_items set purchased_on = current_date - 3, shelf_life_days = 1 where name = 'Eggs'`)
+await as(alice)
+assert.equal((await board()).find((r) => r.is_me).streak, 0)
+await db.query('select remove_friend($1)', [code])
+assert.equal((await board()).length, 1)
+console.log('Leaderboard checks passed')
